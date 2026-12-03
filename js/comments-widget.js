@@ -183,7 +183,7 @@
   async function loadComments(slug, listEl, countEl) {
     listEl.innerHTML = '<div class="cw-loading">Loading comments…</div>';
     try {
-      const res = await fetch(`${API_BASE}/${encodeURIComponent(slug)}`);
+      const res = await fetch(`${API_BASE}?slug=${encodeURIComponent(slug)}`);
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Failed to load");
 
@@ -260,11 +260,14 @@
       submitBtn.textContent = "Posting…";
 
       try {
-        const res = await fetch(`${API_BASE}/${encodeURIComponent(slug)}`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-        });
+        const res = await fetch(
+          `${API_BASE}?slug=${encodeURIComponent(slug)}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          },
+        );
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || "Failed to post comment");
 
