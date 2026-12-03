@@ -2,6 +2,7 @@ import { useState } from "react";
 import { supabase } from "../lib/supabase";
 
 const SACRAMENTO_LOCATION = "70400355";
+const STORE_NAME = "Foods Co · Sacramento";
 
 function PriceSearch({ user }) {
   const [query, setQuery] = useState("");
@@ -151,6 +152,7 @@ function PriceSearch({ user }) {
                 />
               )}
               <div className="product-info">
+                <span className="product-store">📍 {STORE_NAME}</span>
                 <span className="product-brand">{product.brand}</span>
                 <h3 className="product-name">{product.description}</h3>
                 <span className="product-size">{item.size}</span>

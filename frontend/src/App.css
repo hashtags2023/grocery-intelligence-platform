@@ -658,3 +658,14 @@ body {
 .btn-remove-item:hover {
   color: #dc2626;
 }
+
+.product-store {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #2e7d32;
+  background: #e8f5e9;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
